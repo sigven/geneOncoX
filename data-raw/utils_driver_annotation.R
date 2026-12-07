@@ -809,7 +809,7 @@ get_cancermine_genes <- function(cancermine_version = "51",
             collapse = "; "
           ),
           citation_links_oncogene = paste(
-            unique(citation_link),
+            unique(citation_link[!is.na(citation_link)]),
             collapse = ", "
           ), .groups = "drop"
         )
@@ -869,7 +869,7 @@ get_cancermine_genes <- function(cancermine_version = "51",
             collapse = "; "
           ),
           citation_links_tsgene = paste(
-            unique(citation_link),
+            unique(citation_link[!is.na(citation_link)]),
             collapse = ", "
           ), .groups = "drop"
         )
@@ -928,7 +928,7 @@ get_cancermine_genes <- function(cancermine_version = "51",
           citations_cdriver = paste(
             citation, collapse = "; "),
           citation_links_cdriver = paste(
-            unique(citation_link),
+            unique(citation_link[!is.na(citation_link)]),
             collapse = ", "
           ), .groups = "drop"
         )
