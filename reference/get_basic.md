@@ -29,7 +29,7 @@ get_basic(cache_dir = NA, force_download = FALSE)
 
 ## Value
 
-**metadata** - A data frame with 10 rows and 6 columns:
+**metadata** - A data frame with one row per annotation source:
 
 - *source* - gene annotation source
 
@@ -44,7 +44,8 @@ get_basic(cache_dir = NA, force_download = FALSE)
 
 - *abbreviation* - abbreviation used in column names of records
 
-**records** - A data frame with 108,648 rows and 65 columns:
+**records** - A data frame with one row per gene (entrezgene), and the
+following columns:
 
 - *entrezgene* - NCBI Entrez identifier
 
@@ -233,6 +234,22 @@ get_basic(cache_dir = NA, force_download = FALSE)
 
 - *dbnsfp_function_description* - gene function description
   (dbNSFP/UniProtKB)
+
+- *depmap_common_essential* - logical, gene is common essential across
+  cancer cell lines (DepMap CRISPR, via Open Targets Platform)
+
+- *depmap_n_cell_lines* - number of cancer cell lines screened for the
+  gene (DepMap CRISPR)
+
+- *depmap_n_dependent_cell_lines* - number of cell lines dependent on
+  the gene (Chronos gene effect \< -0.5)
+
+- *depmap_frac_dependent_cell_lines* - fraction of screened cell lines
+  dependent on the gene
+
+- *depmap_mean_gene_effect* - mean Chronos gene effect across cell lines
+  (more negative = stronger dependency; -1 corresponds to the median
+  effect of common essential genes)
 
 ## Examples
 

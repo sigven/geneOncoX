@@ -29,7 +29,7 @@ records - a data frame with gene annotations (one record per gene)
 
     <a class="navbar-brand me-2" href="../index.html">geneOncoX</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -84,14 +84,15 @@ resources used</p></li>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p><strong>metadata</strong> - A data frame with 10 rows and 6 columns:</p><ul><li><p><em>source</em> - gene annotation source</p></li>
+    <p><strong>metadata</strong> - A data frame with one row per annotation source:</p><ul><li><p><em>source</em> - gene annotation source</p></li>
 <li><p><em>annotation_data</em> - type of annotations used</p></li>
 <li><p><em>url</em> - URL of annotation resource</p></li>
 <li><p><em>citation</em> - publication to cite for annotation source
 (citation; PMID)</p></li>
 <li><p><em>version</em> - version used</p></li>
 <li><p><em>abbreviation</em> - abbreviation used in column names of records</p></li>
-</ul><p><strong>records</strong> - A data frame with 108,648 rows and 65 columns:</p><ul><li><p><em>entrezgene</em> - NCBI Entrez identifier</p></li>
+</ul><p><strong>records</strong> - A data frame with one row per gene (entrezgene), and
+the following columns:</p><ul><li><p><em>entrezgene</em> - NCBI Entrez identifier</p></li>
 <li><p><em>symbol</em> - primary gene symbol</p></li>
 <li><p><em>gene_biotype</em> - type of gene (ncRNA, protein-coding, or pseudo)</p></li>
 <li><p><em>name</em> - gene name</p></li>
@@ -216,6 +217,17 @@ being tolerant of both heterozygous and homozygous lof variants based on
 ExAC r0.3 nonTCGA subset (dbNSFP)</p></li>
 <li><p><em>dbnsfp_function_description</em> - gene function description
 (dbNSFP/UniProtKB)</p></li>
+<li><p><em>depmap_common_essential</em> - logical, gene is common essential
+across cancer cell lines (DepMap CRISPR, via Open Targets Platform)</p></li>
+<li><p><em>depmap_n_cell_lines</em> - number of cancer cell lines
+screened for the gene (DepMap CRISPR)</p></li>
+<li><p><em>depmap_n_dependent_cell_lines</em> - number of cell lines
+dependent on the gene (Chronos gene effect &lt; -0.5)</p></li>
+<li><p><em>depmap_frac_dependent_cell_lines</em> - fraction of screened
+cell lines dependent on the gene</p></li>
+<li><p><em>depmap_mean_gene_effect</em> - mean Chronos gene effect across
+cell lines (more negative = stronger dependency; -1 corresponds to the
+median effect of common essential genes)</p></li>
 </ul></div>
 
     <div class="section level2">

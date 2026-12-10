@@ -43,7 +43,7 @@ one record per gene
 
     <a class="navbar-brand me-2" href="../index.html">geneOncoX</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -108,7 +108,8 @@ one record per gene</p></li>
 (citation; PMID)</p></li>
 <li><p><em>version</em> - version used</p></li>
 <li><p><em>abbreviation</em> - abbreviation used in column names of records</p></li>
-</ul><p><strong>records</strong> - A data frame with 594 rows and 8 columns:</p><ul><li><p><em>symbol</em> - official gene symbol</p></li>
+</ul><p><strong>records</strong> - A data frame with one row per gene, and the
+following columns:</p><ul><li><p><em>symbol</em> - official gene symbol</p></li>
 <li><p><em>entrezgene</em> - Entrez gene identifier</p></li>
 <li><p><em>gene_biotype</em> - gene biotype</p></li>
 <li><p><em>cpg_moi</em> - mechanism of inheritance (AD, AR)</p></li>
@@ -120,6 +121,38 @@ inherited cancer conditions</p></li>
 PANEL_APP, CANVAR-UK, TCGA_PANCAN_2018, OTHER, ACMG_SF</p></li>
 <li><p><em>cpg_phenotypes</em> - associated cancer phenotypes</p></li>
 <li><p><em>cpg_mod</em> - mechanism of disease)</p></li>
+<li><p><em>clingen_validity_curations</em> - all ClinGen gene-disease
+validity curations for the gene, entries separated by ';', each given as
+'classification|moi|disease_id_mondo|disease_label'</p></li>
+<li><p><em>clingen_validity_best</em> - highest ClinGen gene-disease
+validity classification across all curated diseases (Definitive, Strong,
+Moderate, Limited, Disputed, Refuted, No Known Disease Relationship)</p></li>
+<li><p><em>clingen_validity_best_cancer</em> - highest ClinGen gene-disease
+validity classification across cancer-related diseases</p></li>
+<li><p><em>clingen_hi_score</em> - ClinGen haploinsufficiency score
+(0: no evidence, 1: little evidence, 2: some evidence, 3: sufficient
+evidence, 30: autosomal recessive, 40: dosage sensitivity unlikely)</p></li>
+<li><p><em>clingen_ts_score</em> - ClinGen triplosensitivity score
+(same scale as clingen_hi_score)</p></li>
+<li><p><em>gencc_curations</em> - all GenCC gene-disease validity curations
+for the gene, one entry per disease and mode of inheritance, entries
+separated by ';', each given as
+'best_classification|moi|disease_curie|disease_title|submitter:classification,...'</p></li>
+<li><p><em>gencc_best</em> - highest GenCC classification across all
+curated diseases (Definitive, Strong, Moderate, Supportive, Limited,
+Disputed Evidence, Refuted Evidence, No Known Disease Relationship).
+'Supportive' is used by Orphanet only, and is not graded on the same
+evidence scale as the other classifications</p></li>
+<li><p><em>gencc_best_cancer</em> - highest GenCC classification across
+cancer-related diseases</p></li>
+<li><p><em>gencc_moi_cancer</em> - modes of inheritance for cancer-related
+diseases classified Supportive or higher (AD, AR, XL, XLR, SD, MT,
+UNK: unknown)</p></li>
+<li><p><em>gencc_n_submitters_cancer</em> - number of GenCC submitters
+classifying a cancer-related disease as Definitive, Strong or Moderate</p></li>
+<li><p><em>gencc_conflict_cancer</em> - logical, a cancer-related disease
+is classified both Definitive/Strong/Moderate and Disputed/Refuted by
+different submitters (NA if no cancer-related curations)</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>

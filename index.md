@@ -27,6 +27,18 @@ annotations, including, but not limited to:
 - [F1CDx
   targets](https://www.foundationmedicine.com/test/foundationone-cdx) -
   cancer genes targeted by Foundation One’s F1CDx gene panel
+- [DepMap](https://depmap.org/portal/) - gene essentiality/dependency
+  from genome-wide CRISPR screens in cancer cell lines (via [Open
+  Targets Platform](https://platform.opentargets.org/))
+- [Open Targets Platform](https://platform.opentargets.org/) -
+  target-disease associations, used to rank genes according to their
+  relevance for cancer (tissue-specific and pan-cancer)
+- [ClinGen](https://clinicalgenome.org/) - gene-disease validity
+  curations and dosage sensitivity
+  (haploinsufficiency/triplosensitivity) of cancer predisposition genes
+- [GenCC](https://thegencc.org/) - gene-disease validity curations
+  aggregated across curation groups (ClinGen, Orphanet, PanelApp, G2P,
+  diagnostic laboratories) for cancer predisposition genes
 
 The package offers a few pre-processed datasets, along with metadata,
 that the user can retrieve and use for their own projects or set-ups.

@@ -37,7 +37,7 @@ gene_basic <- get_basic(cache_dir = download_dir)
 
 ## Number of records
 nrow(gene_basic$records)
-#> [1] 65759
+#> [1] 65758
 
 ## Show metadata for underlying resources
 gene_basic$metadata
@@ -53,18 +53,20 @@ gene_basic$metadata
 #> 9         DNA repair gene database
 #> 10                          dbNSFP
 #> 11                            CPIC
-#>                                                                       source_description
-#> 1    Predicted tumor suppressors/oncogenes/cancer drivers from text mining of literature
-#> 2                                                            Tumor suppressors/oncogenes
-#> 3                                                          Predicted cancer driver genes
-#> 4  Basic gene identifiers (symbol, entrez ID, HGNC ID, name, synonyms, function summary)
-#> 5                     Predicted cancer driver genes / likely false positive driver genes
-#> 6                                   Collection of curated signalling pathway annotations
-#> 7                Collection of genes covered by Foundation One's F1CDx cancer gene panel
-#> 8                     Collection of genes covered by Illumina's TSO500 cancer gene panel
-#> 9                                             Collection of genes involved in DNA repair
-#> 10       Gene indispensability prediction, loss-of-function intolerance predictions etc.
-#> 11        Clinical Pharmacogenomics Implementation Consortium - gene/oncology drug pairs
+#> 12                          DepMap
+#>                                                                                   source_description
+#> 1                Predicted tumor suppressors/oncogenes/cancer drivers from text mining of literature
+#> 2                                                                        Tumor suppressors/oncogenes
+#> 3                                                                      Predicted cancer driver genes
+#> 4              Basic gene identifiers (symbol, entrez ID, HGNC ID, name, synonyms, function summary)
+#> 5                                 Predicted cancer driver genes / likely false positive driver genes
+#> 6                                               Collection of curated signalling pathway annotations
+#> 7                            Collection of genes covered by Foundation One's F1CDx cancer gene panel
+#> 8                                 Collection of genes covered by Illumina's TSO500 cancer gene panel
+#> 9                                                         Collection of genes involved in DNA repair
+#> 10                   Gene indispensability prediction, loss-of-function intolerance predictions etc.
+#> 11                    Clinical Pharmacogenomics Implementation Consortium - gene/oncology drug pairs
+#> 12 Gene essentiality/dependency from genome-wide CRISPR screens (Chronos), via Open Targets Platform
 #>                                                                   source_url
 #> 1                                         http://bionlp.bcgsc.ca/cancermine/
 #> 2                                           http://network-cancer-genes.org/
@@ -77,11 +79,12 @@ gene_basic$metadata
 #> 9                         https://panelapp.genomicsengland.co.uk/panels/256/
 #> 10                              https://sites.google.com/site/jpopgen/dbNSFP
 #> 11                                          https://cpicpgx.org/genes-drugs/
+#> 12                                                https://depmap.org/portal/
 #>                                            source_citation     source_version
 #> 1                Lever et al., Nat Methods, 2019; 31110280 v52 (October 2026)
 #> 2               Repana et al., Genome Biol, 2019; 30606230               v7.2
 #> 3  Martínez-Jiménez et al., Nat Rev Cancer, 2020; 32778778         2024.09.20
-#> 4          Brown et al., Nucleic Acids Res, 2015; 25355515         2026-12-07
+#> 4          Brown et al., Nucleic Acids Res, 2015; 25355515         2026-12-10
 #> 5                      Bailey et al., Cell, 2018; 29625053               <NA>
 #> 6                Sanchez-Vega et al., Cell, 2018; 29625050               <NA>
 #> 7                                                     <NA>               <NA>
@@ -89,6 +92,7 @@ gene_basic$metadata
 #> 9                    Woods et al., Science, 2001; 11181991               v1.1
 #> 10                  Liu et al., Genome Med, 2020; 33261662               v5.4
 #> 11           Caudle et al.,Curr Drug Metab, 2014; 24479687               <NA>
+#> 12                  Tsherniak et al., Cell, 2017; 28753430               26Q3
 #>    source_abbreviation                         source_license
 #> 1           cancermine                                CC0 1.0
 #> 2                  ncg                       Free/open access
@@ -101,6 +105,7 @@ gene_basic$metadata
 #> 9      woods_dnarepair                       Free/open access
 #> 10              dbnsfp Free for non-commercial, academic use.
 #> 11                cpic                                CC0 1.0
+#> 12              depmap                              CC BY 4.0
 #>                                        source_license_url
 #> 1      https://creativecommons.org/publicdomain/zero/1.0/
 #> 2                                                    <NA>
@@ -113,6 +118,7 @@ gene_basic$metadata
 #> 9                                                    <NA>
 #> 10                                                   <NA>
 #> 11                                                   <NA>
+#> 12           https://creativecommons.org/licenses/by/4.0/
 ```
 
   
@@ -309,14 +315,18 @@ gene_predisposition$metadata
 #> 5 Cancer predisposition genes - curated/other
 #> 6                   ACMG - secondary findings
 #> 7                                   CanVar-UK
-#>                                                                               source_description
-#> 1 Collection of > 40 dedicated gene panels for various inherited cancer conditions and syndromes
-#> 2          Basic gene identifiers (symbol, entrez ID, HGNC ID, name, synonyms, function summary)
-#> 3                   Collection of cancer predisposition genes screened in TCGA's pancancer study
-#> 4                                      Mechanisms of inheritance for cancer predisposition genes
-#> 5                         Candidate cancer predisposition genes - contributed e.g. by CPSR users
-#> 6            Genes recommended for reporting of incidental findings in clinical exome sequencing
-#> 7                                                    Cancer predisposition gene variant database
+#> 8                                     ClinGen
+#> 9                                       GenCC
+#>                                                                                     source_description
+#> 1       Collection of > 40 dedicated gene panels for various inherited cancer conditions and syndromes
+#> 2                Basic gene identifiers (symbol, entrez ID, HGNC ID, name, synonyms, function summary)
+#> 3                         Collection of cancer predisposition genes screened in TCGA's pancancer study
+#> 4                                            Mechanisms of inheritance for cancer predisposition genes
+#> 5                               Candidate cancer predisposition genes - contributed e.g. by CPSR users
+#> 6                  Genes recommended for reporting of incidental findings in clinical exome sequencing
+#> 7                                                          Cancer predisposition gene variant database
+#> 8 Gene-disease validity curations and dosage sensitivity (haploinsufficiency/triplosensitivity) scores
+#> 9         Gene-disease validity curations, harmonized across curation groups (Gene Curation Coalition)
 #>                                  source_url
 #> 1   https://panelapp.genomicsengland.co.uk/
 #> 2        https://www.ncbi.nlm.nih.gov/gene/
@@ -325,14 +335,18 @@ gene_predisposition$metadata
 #> 5                                      <NA>
 #> 6 https://pubmed.ncbi.nlm.nih.gov/40568962/
 #> 7                     https://canvaruk.org/
+#> 8                https://clinicalgenome.org
+#> 9                      https://thegencc.org
 #>                                   source_citation source_version
 #> 1        Martin et al., Nat Genet, 2019; 31676867       v1 (API)
-#> 2 Brown et al., Nucleic Acids Res, 2015; 25355515     2026-12-07
+#> 2 Brown et al., Nucleic Acids Res, 2015; 25355515     2026-12-10
 #> 3              Huang et al., Cell, 2018; 29625052           <NA>
 #> 4  Maxwell et al., Am J Hum Genet, 2016; 27153395           <NA>
 #> 5                                            <NA>       20260203
 #> 6           Lee et al., Genet Med, 2025; 40568962           v3.3
 #> 7                                            <NA>           v2.2
+#> 8       Rehm et al., N Engl J Med, 2015; 26014595     2025-08-22
+#> 9     DiStefano et al., Genet Med, 2022; 35507016     2026-12-06
 #>   source_abbreviation                             source_license
 #> 1                gepa Commercial use requires separate agreement
 #> 2                ncbi                   NCBI data usage policies
@@ -341,6 +355,8 @@ gene_predisposition$metadata
 #> 5           cpg_other                           Free/open access
 #> 6             acmg_sf                           Free/open access
 #> 7           canvar_uk                           Free/open access
+#> 8             clingen                                    CC0 1.0
+#> 9               gencc                                    CC0 1.0
 #>                                                                                 source_license_url
 #> 1 https://panelapp.genomicsengland.co.uk/media/files/GEL_-_PanelApp_Terms_of_Use_December_2019.pdf
 #> 2                                           https://www.ncbi.nlm.nih.gov/home/about/policies/#data
@@ -349,6 +365,8 @@ gene_predisposition$metadata
 #> 5                                                                                             <NA>
 #> 6                                                  https://www.ncbi.nlm.nih.gov/clinvar/docs/acmg/
 #> 7                                                                                             <NA>
+#> 8                                               https://creativecommons.org/publicdomain/zero/1.0/
+#> 9                                               https://creativecommons.org/publicdomain/zero/1.0/
 ```
 
   
@@ -439,7 +457,7 @@ gene_alias <- get_alias(cache_dir = download_dir)
 
 ## number of gene synonyms that are ambiguous
 nrow(dplyr::filter(gene_alias$records, ambiguous == TRUE))
-#> [1] 6756
+#> [1] 6761
 
 ## show structure of alias records
 head(gene_alias$records)
@@ -521,7 +539,7 @@ gene_gencode$metadata
 #> 1    Frankish et al., Nucleic Acids Res, 2021; 33270111             50
 #> 2  Cunningham et al., Nucleic Acids Res, 2022; 34791404            116
 #> 3 UniProt Consortium, Nucleic Acids Res, 2021; 33237286        2026_04
-#> 4    Rodriguez et al, Nucleic Acids Res, 2022; 34755885     2026-12-07
+#> 4    Rodriguez et al, Nucleic Acids Res, 2022; 34755885     2026-12-10
 #>   source_abbreviation        source_license
 #> 1             gencode      Free/open access
 #> 2             ensembl EMBL-EBI terms of use
@@ -663,7 +681,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] geneOncoX_1.4.6
+#> [1] geneOncoX_1.4.7
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] jsonlite_2.0.0    dplyr_1.2.1       compiler_4.6.2    crayon_1.5.3     
@@ -676,7 +694,7 @@ sessionInfo()
 #> [29] fs_2.1.0          sass_0.5.0        otel_0.3.0        cli_3.6.6        
 #> [33] withr_3.0.3       pkgdown_2.2.1     magrittr_2.0.5    crosstalk_1.2.2  
 #> [37] digest_0.6.39     lifecycle_1.0.5   vctrs_0.7.3       evaluate_1.0.5   
-#> [41] gargle_1.7.0      glue_1.8.1        ragg_1.5.2        googledrive_2.2.0
+#> [41] gargle_1.7.0      glue_1.8.1        ragg_1.6.0        googledrive_2.2.0
 #> [45] httr_1.4.9        rmarkdown_2.32    purrr_1.2.2       tools_4.6.2      
 #> [49] pkgconfig_2.0.3   htmltools_0.5.9
 ```

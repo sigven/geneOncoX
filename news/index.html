@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">geneOncoX</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -38,6 +38,17 @@
       <small>Source: <a href="https://github.com/sigven/geneOncoX/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.4.7" id="version-147">Version 1.4.7<a class="anchor" aria-label="anchor" href="#version-147"></a></h2>
+<ul><li>OTP cancer gene ranks (<code><a href="../reference/get_otp_rank.html">get_otp_rank()</a></code>) are now computed within geneOncoX (previously imported from oncoEnrichR builds), using Open Targets Platform 2026.12</li>
+<li>Open Targets 2026.12 contains far less animal model evidence than 2026.09 (direct high-confidence associations supported by animal models: 3.5M -&gt; 0.46M), reducing the gene-disease associations behind the ranks by ~18% (211,401 -&gt; 172,510); global ranks remain highly concordant with 2026.09 (Spearman 0.94, unchanged top 10)</li>
+<li>Added DepMap gene essentiality (CRISPR/Chronos, via Open Targets Platform 2026.12) to <code><a href="../reference/get_basic.html">get_basic()</a></code>: <code>depmap_common_essential</code>, <code>depmap_n_cell_lines</code>, <code>depmap_n_dependent_cell_lines</code>, <code>depmap_frac_dependent_cell_lines</code>, <code>depmap_mean_gene_effect</code>
+</li>
+<li>Exposed ClinGen annotations in <code><a href="../reference/get_predisposition.html">get_predisposition()</a></code>: gene-disease validity curations (<code>clingen_validity_curations</code>, <code>clingen_validity_best</code>, <code>clingen_validity_best_cancer</code>) and dosage sensitivity (<code>clingen_hi_score</code>, <code>clingen_ts_score</code>)</li>
+<li>Added GenCC (Gene Curation Coalition) gene-disease validity curations to <code><a href="../reference/get_predisposition.html">get_predisposition()</a></code> (submissions export of 2026-12-06): <code>gencc_curations</code>, <code>gencc_best</code>, <code>gencc_best_cancer</code>, <code>gencc_moi_cancer</code>, <code>gencc_n_submitters_cancer</code>, <code>gencc_conflict_cancer</code>
+</li>
+<li>Mechanism of disease from ClinGen haploinsufficiency no longer assigns <code>LoF</code> to genes scored as dosage sensitivity unlikely (score 40)</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.4.5" id="version-145">Version 1.4.5<a class="anchor" aria-label="anchor" href="#version-145"></a></h2>
 <ul><li>Updated NCBI gene info (2026-11-06)</li>

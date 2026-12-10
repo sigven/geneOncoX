@@ -1,5 +1,36 @@
 # Changelog
 
+## Version 1.4.7
+
+- OTP cancer gene ranks
+  ([`get_otp_rank()`](https://sigven.github.io/geneOncoX/reference/get_otp_rank.md))
+  are now computed within geneOncoX (previously imported from
+  oncoEnrichR builds), using Open Targets Platform 2026.12
+- Open Targets 2026.12 contains far less animal model evidence than
+  2026.09 (direct high-confidence associations supported by animal
+  models: 3.5M -\> 0.46M), reducing the gene-disease associations behind
+  the ranks by ~18% (211,401 -\> 172,510); global ranks remain highly
+  concordant with 2026.09 (Spearman 0.94, unchanged top 10)
+- Added DepMap gene essentiality (CRISPR/Chronos, via Open Targets
+  Platform 2026.12) to
+  [`get_basic()`](https://sigven.github.io/geneOncoX/reference/get_basic.md):
+  `depmap_common_essential`, `depmap_n_cell_lines`,
+  `depmap_n_dependent_cell_lines`, `depmap_frac_dependent_cell_lines`,
+  `depmap_mean_gene_effect`
+- Exposed ClinGen annotations in
+  [`get_predisposition()`](https://sigven.github.io/geneOncoX/reference/get_predisposition.md):
+  gene-disease validity curations (`clingen_validity_curations`,
+  `clingen_validity_best`, `clingen_validity_best_cancer`) and dosage
+  sensitivity (`clingen_hi_score`, `clingen_ts_score`)
+- Added GenCC (Gene Curation Coalition) gene-disease validity curations
+  to
+  [`get_predisposition()`](https://sigven.github.io/geneOncoX/reference/get_predisposition.md)
+  (submissions export of 2026-12-06): `gencc_curations`, `gencc_best`,
+  `gencc_best_cancer`, `gencc_moi_cancer`, `gencc_n_submitters_cancer`,
+  `gencc_conflict_cancer`
+- Mechanism of disease from ClinGen haploinsufficiency no longer assigns
+  `LoF` to genes scored as dosage sensitivity unlikely (score 40)
+
 ## Version 1.4.5
 
 - Updated NCBI gene info (2026-11-06)

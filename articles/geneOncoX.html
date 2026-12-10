@@ -32,7 +32,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">geneOncoX</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -106,7 +106,7 @@ proto-oncogenes, and predicted cancer driver genes.</p>
 <span></span>
 <span><span class="co">## Number of records</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">gene_basic</span><span class="op">$</span><span class="va">records</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 65759</span></span>
+<span><span class="co">#&gt; [1] 65758</span></span>
 <span></span>
 <span><span class="co">## Show metadata for underlying resources</span></span>
 <span><span class="va">gene_basic</span><span class="op">$</span><span class="va">metadata</span></span>
@@ -122,18 +122,20 @@ proto-oncogenes, and predicted cancer driver genes.</p>
 <span><span class="co">#&gt; 9         DNA repair gene database</span></span>
 <span><span class="co">#&gt; 10                          dbNSFP</span></span>
 <span><span class="co">#&gt; 11                            CPIC</span></span>
-<span><span class="co">#&gt;                                                                       source_description</span></span>
-<span><span class="co">#&gt; 1    Predicted tumor suppressors/oncogenes/cancer drivers from text mining of literature</span></span>
-<span><span class="co">#&gt; 2                                                            Tumor suppressors/oncogenes</span></span>
-<span><span class="co">#&gt; 3                                                          Predicted cancer driver genes</span></span>
-<span><span class="co">#&gt; 4  Basic gene identifiers (symbol, entrez ID, HGNC ID, name, synonyms, function summary)</span></span>
-<span><span class="co">#&gt; 5                     Predicted cancer driver genes / likely false positive driver genes</span></span>
-<span><span class="co">#&gt; 6                                   Collection of curated signalling pathway annotations</span></span>
-<span><span class="co">#&gt; 7                Collection of genes covered by Foundation One's F1CDx cancer gene panel</span></span>
-<span><span class="co">#&gt; 8                     Collection of genes covered by Illumina's TSO500 cancer gene panel</span></span>
-<span><span class="co">#&gt; 9                                             Collection of genes involved in DNA repair</span></span>
-<span><span class="co">#&gt; 10       Gene indispensability prediction, loss-of-function intolerance predictions etc.</span></span>
-<span><span class="co">#&gt; 11        Clinical Pharmacogenomics Implementation Consortium - gene/oncology drug pairs</span></span>
+<span><span class="co">#&gt; 12                          DepMap</span></span>
+<span><span class="co">#&gt;                                                                                   source_description</span></span>
+<span><span class="co">#&gt; 1                Predicted tumor suppressors/oncogenes/cancer drivers from text mining of literature</span></span>
+<span><span class="co">#&gt; 2                                                                        Tumor suppressors/oncogenes</span></span>
+<span><span class="co">#&gt; 3                                                                      Predicted cancer driver genes</span></span>
+<span><span class="co">#&gt; 4              Basic gene identifiers (symbol, entrez ID, HGNC ID, name, synonyms, function summary)</span></span>
+<span><span class="co">#&gt; 5                                 Predicted cancer driver genes / likely false positive driver genes</span></span>
+<span><span class="co">#&gt; 6                                               Collection of curated signalling pathway annotations</span></span>
+<span><span class="co">#&gt; 7                            Collection of genes covered by Foundation One's F1CDx cancer gene panel</span></span>
+<span><span class="co">#&gt; 8                                 Collection of genes covered by Illumina's TSO500 cancer gene panel</span></span>
+<span><span class="co">#&gt; 9                                                         Collection of genes involved in DNA repair</span></span>
+<span><span class="co">#&gt; 10                   Gene indispensability prediction, loss-of-function intolerance predictions etc.</span></span>
+<span><span class="co">#&gt; 11                    Clinical Pharmacogenomics Implementation Consortium - gene/oncology drug pairs</span></span>
+<span><span class="co">#&gt; 12 Gene essentiality/dependency from genome-wide CRISPR screens (Chronos), via Open Targets Platform</span></span>
 <span><span class="co">#&gt;                                                                   source_url</span></span>
 <span><span class="co">#&gt; 1                                         http://bionlp.bcgsc.ca/cancermine/</span></span>
 <span><span class="co">#&gt; 2                                           http://network-cancer-genes.org/</span></span>
@@ -146,11 +148,12 @@ proto-oncogenes, and predicted cancer driver genes.</p>
 <span><span class="co">#&gt; 9                         https://panelapp.genomicsengland.co.uk/panels/256/</span></span>
 <span><span class="co">#&gt; 10                              https://sites.google.com/site/jpopgen/dbNSFP</span></span>
 <span><span class="co">#&gt; 11                                          https://cpicpgx.org/genes-drugs/</span></span>
+<span><span class="co">#&gt; 12                                                https://depmap.org/portal/</span></span>
 <span><span class="co">#&gt;                                            source_citation     source_version</span></span>
 <span><span class="co">#&gt; 1                Lever et al., Nat Methods, 2019; 31110280 v52 (October 2026)</span></span>
 <span><span class="co">#&gt; 2               Repana et al., Genome Biol, 2019; 30606230               v7.2</span></span>
 <span><span class="co">#&gt; 3  Martínez-Jiménez et al., Nat Rev Cancer, 2020; 32778778         2024.09.20</span></span>
-<span><span class="co">#&gt; 4          Brown et al., Nucleic Acids Res, 2015; 25355515         2026-12-07</span></span>
+<span><span class="co">#&gt; 4          Brown et al., Nucleic Acids Res, 2015; 25355515         2026-12-10</span></span>
 <span><span class="co">#&gt; 5                      Bailey et al., Cell, 2018; 29625053               &lt;NA&gt;</span></span>
 <span><span class="co">#&gt; 6                Sanchez-Vega et al., Cell, 2018; 29625050               &lt;NA&gt;</span></span>
 <span><span class="co">#&gt; 7                                                     &lt;NA&gt;               &lt;NA&gt;</span></span>
@@ -158,6 +161,7 @@ proto-oncogenes, and predicted cancer driver genes.</p>
 <span><span class="co">#&gt; 9                    Woods et al., Science, 2001; 11181991               v1.1</span></span>
 <span><span class="co">#&gt; 10                  Liu et al., Genome Med, 2020; 33261662               v5.4</span></span>
 <span><span class="co">#&gt; 11           Caudle et al.,Curr Drug Metab, 2014; 24479687               &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 12                  Tsherniak et al., Cell, 2017; 28753430               26Q3</span></span>
 <span><span class="co">#&gt;    source_abbreviation                         source_license</span></span>
 <span><span class="co">#&gt; 1           cancermine                                CC0 1.0</span></span>
 <span><span class="co">#&gt; 2                  ncg                       Free/open access</span></span>
@@ -170,6 +174,7 @@ proto-oncogenes, and predicted cancer driver genes.</p>
 <span><span class="co">#&gt; 9      woods_dnarepair                       Free/open access</span></span>
 <span><span class="co">#&gt; 10              dbnsfp Free for non-commercial, academic use.</span></span>
 <span><span class="co">#&gt; 11                cpic                                CC0 1.0</span></span>
+<span><span class="co">#&gt; 12              depmap                              CC BY 4.0</span></span>
 <span><span class="co">#&gt;                                        source_license_url</span></span>
 <span><span class="co">#&gt; 1      https://creativecommons.org/publicdomain/zero/1.0/</span></span>
 <span><span class="co">#&gt; 2                                                    &lt;NA&gt;</span></span>
@@ -181,7 +186,8 @@ proto-oncogenes, and predicted cancer driver genes.</p>
 <span><span class="co">#&gt; 8                                                    &lt;NA&gt;</span></span>
 <span><span class="co">#&gt; 9                                                    &lt;NA&gt;</span></span>
 <span><span class="co">#&gt; 10                                                   &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; 11                                                   &lt;NA&gt;</span></span></code></pre></div>
+<span><span class="co">#&gt; 11                                                   &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 12           https://creativecommons.org/licenses/by/4.0/</span></span></code></pre></div>
 <p><br><br></p>
 <div class="section level3">
 <h3 id="get-classified-tumor-suppressor-genes">Get classified tumor suppressor genes<a class="anchor" aria-label="anchor" href="#get-classified-tumor-suppressor-genes"></a>
@@ -365,14 +371,18 @@ other/user-curated entries.</p>
 <span><span class="co">#&gt; 5 Cancer predisposition genes - curated/other</span></span>
 <span><span class="co">#&gt; 6                   ACMG - secondary findings</span></span>
 <span><span class="co">#&gt; 7                                   CanVar-UK</span></span>
-<span><span class="co">#&gt;                                                                               source_description</span></span>
-<span><span class="co">#&gt; 1 Collection of &gt; 40 dedicated gene panels for various inherited cancer conditions and syndromes</span></span>
-<span><span class="co">#&gt; 2          Basic gene identifiers (symbol, entrez ID, HGNC ID, name, synonyms, function summary)</span></span>
-<span><span class="co">#&gt; 3                   Collection of cancer predisposition genes screened in TCGA's pancancer study</span></span>
-<span><span class="co">#&gt; 4                                      Mechanisms of inheritance for cancer predisposition genes</span></span>
-<span><span class="co">#&gt; 5                         Candidate cancer predisposition genes - contributed e.g. by CPSR users</span></span>
-<span><span class="co">#&gt; 6            Genes recommended for reporting of incidental findings in clinical exome sequencing</span></span>
-<span><span class="co">#&gt; 7                                                    Cancer predisposition gene variant database</span></span>
+<span><span class="co">#&gt; 8                                     ClinGen</span></span>
+<span><span class="co">#&gt; 9                                       GenCC</span></span>
+<span><span class="co">#&gt;                                                                                     source_description</span></span>
+<span><span class="co">#&gt; 1       Collection of &gt; 40 dedicated gene panels for various inherited cancer conditions and syndromes</span></span>
+<span><span class="co">#&gt; 2                Basic gene identifiers (symbol, entrez ID, HGNC ID, name, synonyms, function summary)</span></span>
+<span><span class="co">#&gt; 3                         Collection of cancer predisposition genes screened in TCGA's pancancer study</span></span>
+<span><span class="co">#&gt; 4                                            Mechanisms of inheritance for cancer predisposition genes</span></span>
+<span><span class="co">#&gt; 5                               Candidate cancer predisposition genes - contributed e.g. by CPSR users</span></span>
+<span><span class="co">#&gt; 6                  Genes recommended for reporting of incidental findings in clinical exome sequencing</span></span>
+<span><span class="co">#&gt; 7                                                          Cancer predisposition gene variant database</span></span>
+<span><span class="co">#&gt; 8 Gene-disease validity curations and dosage sensitivity (haploinsufficiency/triplosensitivity) scores</span></span>
+<span><span class="co">#&gt; 9         Gene-disease validity curations, harmonized across curation groups (Gene Curation Coalition)</span></span>
 <span><span class="co">#&gt;                                  source_url</span></span>
 <span><span class="co">#&gt; 1   https://panelapp.genomicsengland.co.uk/</span></span>
 <span><span class="co">#&gt; 2        https://www.ncbi.nlm.nih.gov/gene/</span></span>
@@ -381,14 +391,18 @@ other/user-curated entries.</p>
 <span><span class="co">#&gt; 5                                      &lt;NA&gt;</span></span>
 <span><span class="co">#&gt; 6 https://pubmed.ncbi.nlm.nih.gov/40568962/</span></span>
 <span><span class="co">#&gt; 7                     https://canvaruk.org/</span></span>
+<span><span class="co">#&gt; 8                https://clinicalgenome.org</span></span>
+<span><span class="co">#&gt; 9                      https://thegencc.org</span></span>
 <span><span class="co">#&gt;                                   source_citation source_version</span></span>
 <span><span class="co">#&gt; 1        Martin et al., Nat Genet, 2019; 31676867       v1 (API)</span></span>
-<span><span class="co">#&gt; 2 Brown et al., Nucleic Acids Res, 2015; 25355515     2026-12-07</span></span>
+<span><span class="co">#&gt; 2 Brown et al., Nucleic Acids Res, 2015; 25355515     2026-12-10</span></span>
 <span><span class="co">#&gt; 3              Huang et al., Cell, 2018; 29625052           &lt;NA&gt;</span></span>
 <span><span class="co">#&gt; 4  Maxwell et al., Am J Hum Genet, 2016; 27153395           &lt;NA&gt;</span></span>
 <span><span class="co">#&gt; 5                                            &lt;NA&gt;       20260203</span></span>
 <span><span class="co">#&gt; 6           Lee et al., Genet Med, 2025; 40568962           v3.3</span></span>
 <span><span class="co">#&gt; 7                                            &lt;NA&gt;           v2.2</span></span>
+<span><span class="co">#&gt; 8       Rehm et al., N Engl J Med, 2015; 26014595     2025-08-22</span></span>
+<span><span class="co">#&gt; 9     DiStefano et al., Genet Med, 2022; 35507016     2026-12-06</span></span>
 <span><span class="co">#&gt;   source_abbreviation                             source_license</span></span>
 <span><span class="co">#&gt; 1                gepa Commercial use requires separate agreement</span></span>
 <span><span class="co">#&gt; 2                ncbi                   NCBI data usage policies</span></span>
@@ -397,6 +411,8 @@ other/user-curated entries.</p>
 <span><span class="co">#&gt; 5           cpg_other                           Free/open access</span></span>
 <span><span class="co">#&gt; 6             acmg_sf                           Free/open access</span></span>
 <span><span class="co">#&gt; 7           canvar_uk                           Free/open access</span></span>
+<span><span class="co">#&gt; 8             clingen                                    CC0 1.0</span></span>
+<span><span class="co">#&gt; 9               gencc                                    CC0 1.0</span></span>
 <span><span class="co">#&gt;                                                                                 source_license_url</span></span>
 <span><span class="co">#&gt; 1 https://panelapp.genomicsengland.co.uk/media/files/GEL_-_PanelApp_Terms_of_Use_December_2019.pdf</span></span>
 <span><span class="co">#&gt; 2                                           https://www.ncbi.nlm.nih.gov/home/about/policies/#data</span></span>
@@ -404,7 +420,9 @@ other/user-curated entries.</p>
 <span><span class="co">#&gt; 4                                                                                             &lt;NA&gt;</span></span>
 <span><span class="co">#&gt; 5                                                                                             &lt;NA&gt;</span></span>
 <span><span class="co">#&gt; 6                                                  https://www.ncbi.nlm.nih.gov/clinvar/docs/acmg/</span></span>
-<span><span class="co">#&gt; 7                                                                                             &lt;NA&gt;</span></span></code></pre></div>
+<span><span class="co">#&gt; 7                                                                                             &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 8                                               https://creativecommons.org/publicdomain/zero/1.0/</span></span>
+<span><span class="co">#&gt; 9                                               https://creativecommons.org/publicdomain/zero/1.0/</span></span></code></pre></div>
 <p><br><br></p>
 </div>
 <div class="section level2">
@@ -487,7 +505,7 @@ Genomics England PanelApp.</p>
 <span></span>
 <span><span class="co">## number of gene synonyms that are ambiguous</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">gene_alias</span><span class="op">$</span><span class="va">records</span>, <span class="va">ambiguous</span> <span class="op">==</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 6756</span></span>
+<span><span class="co">#&gt; [1] 6761</span></span>
 <span></span>
 <span><span class="co">## show structure of alias records</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">gene_alias</span><span class="op">$</span><span class="va">records</span><span class="op">)</span></span>
@@ -565,7 +583,7 @@ Genomics England PanelApp.</p>
 <span><span class="co">#&gt; 1    Frankish et al., Nucleic Acids Res, 2021; 33270111             50</span></span>
 <span><span class="co">#&gt; 2  Cunningham et al., Nucleic Acids Res, 2022; 34791404            116</span></span>
 <span><span class="co">#&gt; 3 UniProt Consortium, Nucleic Acids Res, 2021; 33237286        2026_04</span></span>
-<span><span class="co">#&gt; 4    Rodriguez et al, Nucleic Acids Res, 2022; 34755885     2026-12-07</span></span>
+<span><span class="co">#&gt; 4    Rodriguez et al, Nucleic Acids Res, 2022; 34755885     2026-12-10</span></span>
 <span><span class="co">#&gt;   source_abbreviation        source_license</span></span>
 <span><span class="co">#&gt; 1             gencode      Free/open access</span></span>
 <span><span class="co">#&gt; 2             ensembl EMBL-EBI terms of use</span></span>
@@ -698,7 +716,7 @@ Genomics England PanelApp.</p>
 <span><span class="co">#&gt; [1] stats     graphics  grDevices utils     datasets  methods   base     </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; other attached packages:</span></span>
-<span><span class="co">#&gt; [1] geneOncoX_1.4.6</span></span>
+<span><span class="co">#&gt; [1] geneOncoX_1.4.7</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; loaded via a namespace (and not attached):</span></span>
 <span><span class="co">#&gt;  [1] jsonlite_2.0.0    dplyr_1.2.1       compiler_4.6.2    crayon_1.5.3     </span></span>
@@ -711,7 +729,7 @@ Genomics England PanelApp.</p>
 <span><span class="co">#&gt; [29] fs_2.1.0          sass_0.5.0        otel_0.3.0        cli_3.6.6        </span></span>
 <span><span class="co">#&gt; [33] withr_3.0.3       pkgdown_2.2.1     magrittr_2.0.5    crosstalk_1.2.2  </span></span>
 <span><span class="co">#&gt; [37] digest_0.6.39     lifecycle_1.0.5   vctrs_0.7.3       evaluate_1.0.5   </span></span>
-<span><span class="co">#&gt; [41] gargle_1.7.0      glue_1.8.1        ragg_1.5.2        googledrive_2.2.0</span></span>
+<span><span class="co">#&gt; [41] gargle_1.7.0      glue_1.8.1        ragg_1.6.0        googledrive_2.2.0</span></span>
 <span><span class="co">#&gt; [45] httr_1.4.9        rmarkdown_2.32    purrr_1.2.2       tools_4.6.2      </span></span>
 <span><span class="co">#&gt; [49] pkgconfig_2.0.3   htmltools_0.5.9</span></span></code></pre></div>
 <p><br><br></p>
