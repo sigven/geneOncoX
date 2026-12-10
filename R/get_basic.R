@@ -16,7 +16,7 @@
 #' (set to TRUE to re-download if file exists in cache)
 #'
 #' @returns
-#' \strong{metadata} - A data frame with 10 rows and 6 columns:
+#' \strong{metadata} - A data frame with one row per annotation source:
 #' \itemize{
 #'   \item \emph{source} - gene annotation source
 #'   \item \emph{annotation_data} - type of annotations used
@@ -27,7 +27,8 @@
 #'   \item \emph{abbreviation} - abbreviation used in column names of records
 #'  }
 #'
-#' \strong{records} - A data frame with 108,648 rows and 65 columns:
+#' \strong{records} - A data frame with one row per gene (entrezgene), and
+#' the following columns:
 #' \itemize{
 #'   \item \emph{entrezgene} - NCBI Entrez identifier
 #'   \item \emph{symbol} - primary gene symbol
@@ -154,6 +155,17 @@
 #'   ExAC r0.3 nonTCGA subset (dbNSFP)
 #'   \item \emph{dbnsfp_function_description} - gene function description
 #'   (dbNSFP/UniProtKB)
+#'   \item \emph{depmap_common_essential} - logical, gene is common essential
+#'   across cancer cell lines (DepMap CRISPR, via Open Targets Platform)
+#'   \item \emph{depmap_n_cell_lines} - number of cancer cell lines
+#'   screened for the gene (DepMap CRISPR)
+#'   \item \emph{depmap_n_dependent_cell_lines} - number of cell lines
+#'   dependent on the gene (Chronos gene effect < -0.5)
+#'   \item \emph{depmap_frac_dependent_cell_lines} - fraction of screened
+#'   cell lines dependent on the gene
+#'   \item \emph{depmap_mean_gene_effect} - mean Chronos gene effect across
+#'   cell lines (more negative = stronger dependency; -1 corresponds to the
+#'   median effect of common essential genes)
 #' }
 #'
 #' @examples

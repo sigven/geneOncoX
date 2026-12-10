@@ -14,6 +14,10 @@ __Which human genes are implicated in tumor development__?
 -   [Genomics England PanelApp](https://panelapp.genomicsengland.co.uk/) - collections of cancer gene panels used in clinical diagnostics
 -   [TSO500 targets](https://emea.illumina.com/products/by-brand/trusight-oncology/tso-500-portfolio.html) - cancer genes targeted by Illumina's TSO500 gene panel
 -   [F1CDx targets](https://www.foundationmedicine.com/test/foundationone-cdx) - cancer genes targeted by Foundation One's F1CDx gene panel
+-   [DepMap](https://depmap.org/portal/) - gene essentiality/dependency from genome-wide CRISPR screens in cancer cell lines (via [Open Targets Platform](https://platform.opentargets.org/))
+-   [Open Targets Platform](https://platform.opentargets.org/) - target-disease associations, used to rank genes according to their relevance for cancer (tissue-specific and pan-cancer)
+-   [ClinGen](https://clinicalgenome.org/) - gene-disease validity curations and dosage sensitivity (haploinsufficiency/triplosensitivity) of cancer predisposition genes
+-   [GenCC](https://thegencc.org/) - gene-disease validity curations aggregated across curation groups (ClinGen, Orphanet, PanelApp, G2P, diagnostic laboratories) for cancer predisposition genes
 
 The package offers a few pre-processed datasets, along with metadata, that the user can retrieve and use for their own projects or set-ups. The package utilizes the [googledrive](https://googledrive.tidyverse.org/) R package to download the pre-processed and documented datasets to a local cache directory provided by the user.
 

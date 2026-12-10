@@ -638,8 +638,11 @@ get_moi_clingen <- function(gene_info = NULL,
       relationship = "many-to-many"
     ) |>
     dplyr::mutate(
+      ## 2/3: some/sufficient evidence for haploinsufficiency,
+      ## 30: autosomal recessive (biallelic LoF); excludes 40
+      ## (dosage sensitivity unlikely)
       mod_clingen = dplyr::if_else(
-        haploinsufficiency_score > 1,
+        haploinsufficiency_score %in% c(2, 3, 30),
         "LoF", 
         as.character(NA)
       )
@@ -725,6 +728,222 @@ get_moi_mod_maxwell2016 <- function(gene_info = NULL) {
   return(mod_moi_predisposition)
 }
 
+## Disease labels considered cancer-related (used for ClinGen and GenCC
+## curations): tumors/neoplasia and named cancer predisposition syndromes
+## (note: 'malignancy', not 'malignan', to avoid 'malignant hyperthermia')
+cancer_disease_regex <- paste0(
+  "tumor|cancer|neoplas|carcinoma|sarcoma|leukemia|lymphoma|",
+  "melanoma|blastoma|myeloma|glioma|meningioma|schwannoma|",
+  "epithelioma|hamartoma|paraganglioma|pheochromocytoma|",
+  "cholangiocar|malignancy|polyposis|predisposition|",
+  "\\bmds\\b|\\baml\\b|lynch|fraumeni|dicer|neurofibromatosis|",
+  "peutz-jeghers|cowden|carney complex|birt-hogg")
+
+## Gene-level summary of GenCC (Gene Curation Coalition) submissions
+## - gencc_curations: one entry per disease and mode of inheritance,
+##   entries separated by ';', fields by '|':
+##   best_classification|moi|disease_curie|disease_title|submitter:classification,...
+## - gencc_best / gencc_best_cancer: highest classification across all
+##   diseases / cancer-related diseases. Order follows GenCC: Definitive >
+##   Strong > Moderate > Supportive (Orphanet, ungraded) > Limited >
+##   Disputed Evidence > Refuted Evidence > No Known Disease Relationship
+## - gencc_moi_cancer: modes of inheritance of cancer-related curations
+##   classified Supportive or higher
+## - gencc_n_submitters_cancer: number of submitters classifying a
+##   cancer-related disease as Definitive, Strong or Moderate
+## - gencc_conflict_cancer: a cancer-related disease is classified both
+##   Definitive/Strong/Moderate and Disputed/Refuted (by different
+##   submitters); NA if the gene has no cancer-related curations
+get_gencc_gene_annotations <- function(gene_info = NULL) {
+
+  stopifnot(!is.null(gene_info))
+  validity_levels <- c(
+    "Definitive", "Strong", "Moderate", "Supportive", "Limited",
+    "Disputed Evidence", "Refuted Evidence",
+    "No Known Disease Relationship")
+  moi_abbrev <- c(
+    "Autosomal dominant" = "AD", "Autosomal recessive" = "AR",
+    "X-linked" = "XL", "X-linked recessive" = "XLR",
+    "Semidominant" = "SD", "Mitochondrial" = "MT",
+    "Y-linked inheritance" = "YL", "Digenic inheritance" = "DG",
+    "Unknown" = "UNK")
+
+  hgnc2entrez <- gene_info |>
+    dplyr::filter(!is.na(hgnc_id) & !is.na(entrezgene)) |>
+    dplyr::mutate(hgnc_id = paste0("HGNC:", hgnc_id)) |>
+    dplyr::select(hgnc_id, entrezgene) |>
+    dplyr::distinct()
+
+  ## free-text notes fields contain quoted line breaks: keep default quoting
+  gencc <- readr::read_tsv(
+    file = file.path(
+      "data-raw", "predisposition", "gencc",
+      "gencc_submissions.tsv"),
+    col_types = readr::cols(.default = "c")) |>
+    dplyr::select(gene_curie, disease_curie, disease_title,
+                  classification_title, moi_title, submitter_title)
+  stopifnot(nrow(readr::problems(gencc)) == 0)
+
+  gencc <- gencc |>
+    dplyr::filter(classification_title %in% validity_levels) |>
+    dplyr::mutate(
+      moi = dplyr::coalesce(
+        unname(moi_abbrev[moi_title]), "UNK"),
+      disease_title = stringr::str_squish(
+        stringr::str_replace_all(disease_title, "[;|]", ",")),
+      class_rank = match(classification_title, validity_levels),
+      cancer_related = stringr::str_detect(
+        tolower(disease_title), cancer_disease_regex)) |>
+    dplyr::inner_join(hgnc2entrez, by = c("gene_curie" = "hgnc_id")) |>
+    dplyr::distinct()
+
+  ## one entry per gene, disease and mode of inheritance
+  curations <- gencc |>
+    dplyr::arrange(entrezgene, class_rank, submitter_title) |>
+    dplyr::group_by(entrezgene, disease_curie, disease_title, moi) |>
+    dplyr::summarise(
+      best_rank = min(class_rank),
+      submitters = paste(
+        unique(paste(submitter_title, classification_title, sep = ":")),
+        collapse = ","),
+      .groups = "drop") |>
+    dplyr::arrange(entrezgene, best_rank, disease_title) |>
+    dplyr::group_by(entrezgene) |>
+    dplyr::summarise(
+      gencc_curations = paste(
+        paste(validity_levels[best_rank], moi, disease_curie,
+              disease_title, submitters, sep = "|"),
+        collapse = ";"),
+      .groups = "drop")
+
+  gene_summary <- gencc |>
+    dplyr::group_by(entrezgene) |>
+    dplyr::summarise(
+      gencc_best = validity_levels[min(class_rank)],
+      gencc_best_cancer = dplyr::if_else(
+        any(cancer_related),
+        validity_levels[min(c(class_rank[cancer_related], Inf))],
+        NA_character_),
+      gencc_moi_cancer = dplyr::if_else(
+        any(cancer_related & class_rank <= 4),
+        paste(sort(unique(moi[cancer_related & class_rank <= 4])),
+              collapse = "/"),
+        NA_character_),
+      gencc_n_submitters_cancer = dplyr::n_distinct(
+        submitter_title[cancer_related & class_rank <= 3]),
+      .groups = "drop")
+
+  ## conflicting classifications for the same cancer-related disease
+  conflicts <- gencc |>
+    dplyr::filter(cancer_related) |>
+    dplyr::group_by(entrezgene, disease_curie) |>
+    dplyr::summarise(
+      conflict = any(class_rank <= 3) & any(class_rank %in% c(6, 7)),
+      .groups = "drop") |>
+    dplyr::group_by(entrezgene) |>
+    dplyr::summarise(
+      gencc_conflict_cancer = any(conflict), .groups = "drop")
+  gene_summary <- gene_summary |>
+    dplyr::left_join(conflicts, by = "entrezgene") |>
+    dplyr::mutate(gencc_conflict_cancer = dplyr::if_else(
+      is.na(gencc_best_cancer), NA, gencc_conflict_cancer))
+
+  gencc_genes <- gene_summary |>
+    dplyr::inner_join(curations, by = "entrezgene") |>
+    dplyr::mutate(entrezgene = as.integer(entrezgene))
+  stopifnot(!any(duplicated(gencc_genes$entrezgene)))
+
+  lgr::lgr$info(paste0(
+    "Parsed GenCC annotations for n = ", nrow(gencc_genes), " genes (",
+    sum(!is.na(gencc_genes$gencc_best_cancer)),
+    " with cancer-related curations)"))
+
+  return(gencc_genes)
+}
+
+## Gene-level summary of ClinGen curations (gene-disease validity and
+## dosage sensitivity), exposed in the predisposition dataset
+## - clingen_validity_curations: all gene-disease validity curations,
+##   entries separated by ';', fields by '|':
+##   classification|moi|disease_id_mondo|disease_label
+## - clingen_validity_best: highest classification across all curations
+## - clingen_validity_best_cancer: highest classification across curations
+##   of cancer-related diseases
+## - clingen_hi_score / clingen_ts_score: dosage sensitivity scores
+##   (0-3: no/little/some/sufficient evidence, 30: autosomal recessive,
+##   40: dosage sensitivity unlikely)
+get_clingen_gene_annotations <- function(gene_info = NULL) {
+
+  stopifnot(!is.null(gene_info))
+  validity_levels <- c(
+    "Definitive", "Strong", "Moderate", "Limited",
+    "Disputed", "Refuted", "No Known Disease Relationship")
+  cancer_regex <- cancer_disease_regex
+
+  hgnc2entrez <- gene_info |>
+    dplyr::filter(!is.na(hgnc_id) & !is.na(entrezgene)) |>
+    dplyr::mutate(hgnc_id = paste0("HGNC:", hgnc_id)) |>
+    dplyr::select(hgnc_id, entrezgene) |>
+    dplyr::distinct()
+
+  validity <- readr::read_csv(
+    file = file.path(
+      "data-raw", "predisposition", "clingen",
+      "clingen_gene_disease_summary.csv"),
+    show_col_types = FALSE, skip = 4) |>
+    janitor::clean_names() |>
+    dplyr::filter(!startsWith(gene_symbol, "++")) |>
+    dplyr::filter(classification %in% validity_levels) |>
+    dplyr::mutate(
+      disease_label = stringr::str_squish(
+        stringr::str_replace_all(disease_label, "[;|]", ",")),
+      class_rank = match(classification, validity_levels),
+      cancer_related = stringr::str_detect(
+        tolower(disease_label), cancer_regex)) |>
+    dplyr::inner_join(hgnc2entrez, by = c("gene_id_hgnc" = "hgnc_id")) |>
+    dplyr::arrange(entrezgene, class_rank, disease_label) |>
+    dplyr::group_by(entrezgene) |>
+    dplyr::summarise(
+      clingen_validity_curations = paste(
+        unique(paste(classification, moi, disease_id_mondo,
+                     disease_label, sep = "|")),
+        collapse = ";"),
+      clingen_validity_best = validity_levels[min(class_rank)],
+      clingen_validity_best_cancer = dplyr::if_else(
+        any(cancer_related),
+        validity_levels[min(c(class_rank[cancer_related], Inf))],
+        NA_character_),
+      .groups = "drop")
+
+  dosage <- suppressWarnings(readr::read_tsv(
+    file = file.path(
+      "data-raw", "predisposition", "clingen",
+      "clingen_gene_curation_list.tsv"),
+    show_col_types = FALSE, skip = 5, guess_max = 3000,
+    col_types = readr::cols(.default = "c"))) |>
+    janitor::clean_names() |>
+    dplyr::transmute(
+      entrezgene = as.integer(gene_id),
+      clingen_hi_score = suppressWarnings(
+        as.integer(haploinsufficiency_score)),
+      clingen_ts_score = suppressWarnings(
+        as.integer(triplosensitivity_score))) |>
+    dplyr::filter(!is.na(entrezgene)) |>
+    dplyr::distinct()
+
+  clingen <- validity |>
+    dplyr::mutate(entrezgene = as.integer(entrezgene)) |>
+    dplyr::full_join(dosage, by = "entrezgene")
+  stopifnot(!any(duplicated(clingen$entrezgene)))
+
+  lgr::lgr$info(paste0(
+    "Parsed ClinGen annotations for n = ", nrow(clingen), " genes (",
+    sum(!is.na(clingen$clingen_validity_best)), " with gene-disease validity, ",
+    sum(!is.na(clingen$clingen_hi_score)), " with dosage curation)"))
+
+  return(clingen)
+}
+
 get_predisposition_genes <- function(gene_info = NULL,
                                      build = NULL,
                                      gene_panels = NULL,
@@ -762,7 +981,7 @@ get_predisposition_genes <- function(gene_info = NULL,
   cpg_collections[["CURATED_OTHER"]] <-
     get_curated_predisposition_genes(gene_info = gene_info) |>
     dplyr::select(-reference)
-  # cpg_collections[["CGC"]] <- get_cancer_gene_census(origin = "germline") |>
+  # cpg_collections[["CGC"]] <- get_cancer_gene_census(origin = "germline", opentargets_version = opentargets_version) |>
   #   dplyr::rename(moi = cgc_moi, 
   #                 phenotypes = cgc_phenotype_germline) |>
   #   dplyr::select(entrezgene, 
@@ -993,5 +1212,20 @@ get_predisposition_genes <- function(gene_info = NULL,
       )
   )
   
+  clingen_annotations <- get_clingen_gene_annotations(
+    gene_info = gene_info)
+  all_predisposition_incidental <- all_predisposition_incidental |>
+    dplyr::left_join(
+      dplyr::mutate(clingen_annotations,
+                    entrezgene = as.numeric(entrezgene)),
+      by = "entrezgene")
+  gencc_annotations <- get_gencc_gene_annotations(
+    gene_info = gene_info)
+  all_predisposition_incidental <- all_predisposition_incidental |>
+    dplyr::left_join(
+      dplyr::mutate(gencc_annotations,
+                    entrezgene = as.numeric(entrezgene)),
+      by = "entrezgene")
+
   return(all_predisposition_incidental)
 }

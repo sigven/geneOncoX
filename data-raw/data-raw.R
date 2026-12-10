@@ -3,6 +3,7 @@ source("data-raw/utils_driver_annotation.R")
 source("data-raw/utils_predisposition_annotation.R")
 source("data-raw/utils_gencode_annotation.R")
 source("data-raw/utils_other.R")
+source("data-raw/utils_otp_rank.R")
 
 ## get metadata from metadata.xlsx
 metadata <- list()
@@ -21,6 +22,14 @@ for (elem in c("basic", "predisposition", "panels",
       as.character(source_version)
     )))
 }
+
+## Open Targets Platform release - single source of truth
+## (metadata sheet 'otp_rank'), used for all OTP-derived annotations
+opentargets_version <- as.character(
+  metadata[["otp_rank"]][
+    metadata[["otp_rank"]]$source_abbreviation == "opentargets",
+  ]$source_version)
+stopifnot(length(opentargets_version) == 1)
 
 ## set logging layout
 lgr::lgr$appenders$console$set_layout(
@@ -85,6 +94,10 @@ cancermine_genes <- get_cancermine_genes(
 signaling_genes <- get_signaling_pathway_genes(
   gene_info = gene_info)
 dbnsfp_annotations <- get_dbnsfp_gene_annotations()
+depmap_essentiality <- get_depmap_essentiality(
+  raw_db_dir = file.path(here::here(), "data-raw"),
+  release = opentargets_version,
+  gene_info = gene_info)
 
 gene_basic <- list()
 gene_basic$metadata <- metadata[["basic"]]
@@ -114,6 +127,8 @@ gene_basic$records <- gene_info |>
   dplyr::left_join(tcga_drivers,
                    by = "symbol", multiple = "all") |>
   dplyr::left_join(dbnsfp_annotations,
+                   by = "entrezgene", multiple = "all") |>
+  dplyr::left_join(depmap_essentiality,
                    by = "entrezgene", multiple = "all") |>
   dplyr::mutate(cancermine_n_cit_oncogene = dplyr::if_else(
     is.na(cancermine_n_cit_oncogene),
@@ -190,6 +205,7 @@ rm(ncg)
 rm(tcga_drivers)
 rm(cpic)
 rm(f1cdx)
+rm(depmap_essentiality)
 
 
 ## upload to Google Drive
@@ -208,7 +224,7 @@ for(vbump in c('major','minor','patch')){
 
 bump_version_level <- "patch"
 #version_bump <- version_bumps[[bump_version_level]]
-version_bump <- "1.4.5"
+version_bump <- "1.4.7"
 
 gd_records <- list()
 db_id_ref <- data.frame()
@@ -432,21 +448,41 @@ while(ensembl_iter < 1){
   
 }
 
-gene_otp_rank <- list()
-gene_otp_rank[["metadata"]] <- metadata$otp_rank
-gene_otp_rank[["records"]] <- readRDS(
-  file="~/project_data/packages/package__oncoEnrichR/db/output/v1.6.3/otdb_v1.6.3.rds")$gene_rank 
+####--- OTP: cancer relevance ranks of genes ----####
+## Target-disease associations from Open Targets Platform (direct,
+## high-confidence), filtered and aggregated per primary tumor site
+## (tissue_assoc_*) and across sites (global_assoc_*)
+opentarget_associations <- get_opentarget_associations(
+  raw_db_dir = file.path(here::here(), "data-raw"),
+  min_overall_score = 0.02,
+  min_num_sources = 2,
+  release = opentargets_version,
+  update = FALSE)
 
+otdb <- quantify_gene_cancer_relevance(
+  ot_associations = opentarget_associations,
+  cache_dir = file.path(here::here(), "data-raw"))
 
 ens2entrez <- 
   dplyr::select(gene_gencode$records$grch38, 
                 ensembl_gene_id, entrezgene) |> 
   dplyr::distinct()
 
-gene_otp_rank[["records"]] <- gene_otp_rank[["records"]] |>
-  dplyr::inner_join(ens2entrez, by = "ensembl_gene_id") |>
-  dplyr::select(-ensembl_gene_id) |>
-  dplyr::select(entrezgene, dplyr::everything())
+gene_otp_rank <- list()
+gene_otp_rank[["metadata"]] <- metadata$otp_rank
+## gene ranks - one record per gene and primary site
+gene_otp_rank[["records"]] <- otdb$gene_rank |>
+  dplyr::inner_join(
+    ens2entrez, by = "ensembl_gene_id",
+    relationship = "many-to-many") |>
+  dplyr::select(entrezgene, ensembl_gene_id, dplyr::everything())
+## underlying gene-disease associations used for the ranking
+gene_otp_rank[["associations"]] <- otdb$all |>
+  dplyr::left_join(
+    ens2entrez, by = "ensembl_gene_id",
+    relationship = "many-to-many") |>
+  dplyr::select(entrezgene, ensembl_gene_id, dplyr::everything())
+rm(opentarget_associations, otdb)
 
 db[['otp_rank']] <- gene_otp_rank
 

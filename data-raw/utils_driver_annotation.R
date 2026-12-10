@@ -320,8 +320,9 @@ get_signaling_pathway_genes <- function(gene_info) {
 
 get_cancer_gene_census <- function(
     origin = "somatic",
-    opentargets_version = "2024.09",
+    opentargets_version = NULL,
     cgc_version = "v101") {
+  stopifnot(!is.null(opentargets_version))
   
   cosmic_genes <- readr::read_tsv(
     file = file.path(
