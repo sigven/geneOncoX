@@ -1,3 +1,24 @@
+# Version 1.4.8
+
+- Fixed a bug in the tumor suppressor/proto-oncogene classification that silently
+  dropped CancerMine-only genes supported by a single role (>= 20 citations, none
+  for the opposite role, e.g. HGF, EML4, EGF, FASN, PTTG1, BMI1) from the
+  classification. The oncogene/TSG citation ratio was `NA` whenever the opposite
+  role had no (or missing) citations. Missing counts are now treated as zero, and
+  the ratio is `Inf` (oncogene citations only), `0` (TSG citations only) or `NA`
+  (no citations for either role). Thresholds, the dual-role criteria and the NCG
+  guard are unchanged
+- Fixed a typo in the CancerMine pre-filter in the same function, which tested
+  `links_oncogene` twice and never `links_tsg`. CancerMine tumor suppressor
+  annotations were therefore lost for genes with no CancerMine oncogene or driver
+  evidence. NCG-supported tumor suppressors with CancerMine support (e.g. PTPRD,
+  SDHA, PER1) now also list their CancerMine citation count in `tsg_support`, and
+  are assigned a `Strong` confidence level
+- Net effect on the classification (`min_sources_driver = 1`): proto-oncogenes
+  421 -> 506 (all newly classified genes have CancerMine-only support and
+  `Moderate` confidence), tumor suppressors 379 -> 385, cancer drivers unchanged
+  (1263). No previously classified gene changes role
+  
 # Version 1.4.7
 
 - OTP cancer gene ranks (`get_otp_rank()`) are now computed within geneOncoX

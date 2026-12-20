@@ -365,12 +365,24 @@ assign_cancer_gene_roles <- function(gox_basic = NULL,
   ##    is three times as many for the opposite role)
   
   tsg_oncogene_driver[["CancerMine"]] <- gox_basic$records |>
-    dplyr::mutate(cancermine_oncogene_tsg_citratio = dplyr::if_else(
-      !is.na(.data$cancermine_n_cit_tsg) & .data$cancermine_n_cit_tsg > 0,
-      round(as.numeric(.data$cancermine_n_cit_oncogene) /
-              .data$cancermine_n_cit_tsg, digits = 1),
-      as.numeric(NA)
+    ## Ratio of oncogene/TSG citations. Missing citation counts are treated
+    ## as zero, and the ratio is kept well-defined when one of the roles has
+    ## no citations: Inf (oncogene citations only), 0 (TSG citations only);
+    ## NA only when there are no citations for either role. Otherwise,
+    ## single-role CancerMine-only genes would get an NA ratio, and be silently
+    ## dropped from the oncogene/TSG classification below
+    dplyr::mutate(
+      .cm_n_onc = dplyr::coalesce(
+        as.numeric(.data$cancermine_n_cit_oncogene), 0),
+      .cm_n_tsg = dplyr::coalesce(
+        as.numeric(.data$cancermine_n_cit_tsg), 0)
+    ) |>
+    dplyr::mutate(cancermine_oncogene_tsg_citratio = dplyr::case_when(
+      .data$.cm_n_onc == 0 & .data$.cm_n_tsg == 0 ~ as.numeric(NA),
+      .data$.cm_n_tsg == 0 ~ Inf,
+      TRUE ~ round(.data$.cm_n_onc / .data$.cm_n_tsg, digits = 1)
     )) |>
+    dplyr::select(-c(".cm_n_onc", ".cm_n_tsg")) |>
     
     
     dplyr::mutate(
@@ -419,7 +431,7 @@ assign_cancer_gene_roles <- function(gox_basic = NULL,
           .data$links_driver, ": <"
         ) |
         stringr::str_detect(
-          .data$links_oncogene, ": <"
+          .data$links_tsg, ": <"
         )
       
     ) |>
