@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">geneOncoX</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -38,6 +38,12 @@
       <small>Source: <a href="https://github.com/sigven/geneOncoX/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.4.8" id="version-148">Version 1.4.8<a class="anchor" aria-label="anchor" href="#version-148"></a></h2>
+<ul><li>Fixed a bug in the tumor suppressor/proto-oncogene classification that silently dropped CancerMine-only genes supported by a single role (&gt;= 20 citations, none for the opposite role, e.g. HGF, EML4, EGF, FASN, PTTG1, BMI1) from the classification. The oncogene/TSG citation ratio was <code>NA</code> whenever the opposite role had no (or missing) citations. Missing counts are now treated as zero, and the ratio is <code>Inf</code> (oncogene citations only), <code>0</code> (TSG citations only) or <code>NA</code> (no citations for either role). Thresholds, the dual-role criteria and the NCG guard are unchanged</li>
+<li>Fixed a typo in the CancerMine pre-filter in the same function, which tested <code>links_oncogene</code> twice and never <code>links_tsg</code>. CancerMine tumor suppressor annotations were therefore lost for genes with no CancerMine oncogene or driver evidence. NCG-supported tumor suppressors with CancerMine support (e.g. PTPRD, SDHA, PER1) now also list their CancerMine citation count in <code>tsg_support</code>, and are assigned a <code>Strong</code> confidence level</li>
+<li>Net effect on the classification (<code>min_sources_driver = 1</code>): proto-oncogenes 421 -&gt; 506 (all newly classified genes have CancerMine-only support and <code>Moderate</code> confidence), tumor suppressors 379 -&gt; 385, cancer drivers unchanged (1263). No previously classified gene changes role</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.4.7" id="version-147">Version 1.4.7<a class="anchor" aria-label="anchor" href="#version-147"></a></h2>
 <ul><li>OTP cancer gene ranks (<code><a href="../reference/get_otp_rank.html">get_otp_rank()</a></code>) are now computed within geneOncoX (previously imported from oncoEnrichR builds), using Open Targets Platform 2026.12</li>
